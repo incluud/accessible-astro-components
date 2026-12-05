@@ -48,4 +48,6 @@ jobs:
 
       - name: Skip notice
         if: steps.check.outputs.already_published == 'true'
-        run: echo "::notice::Version $(node -p \"require('./package.json').version\") is already published on npm — skipping publish."
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          echo "::notice::Version $VERSION is already published on npm — skipping publish."
