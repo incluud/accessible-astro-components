@@ -238,6 +238,8 @@ const {
         return checkboxValid && radioValid
       }
 
+      const writtenMessages = new Set<Element>()
+
       const checkValidity = (event) => {
         event.preventDefault()
         const invalidFields = []
@@ -250,6 +252,10 @@ const {
         requiredFieldsets.forEach((fieldset) => {
           fieldset.setAttribute('aria-invalid', 'false')
         })
+        writtenMessages.forEach((messageElement) => {
+          messageElement.textContent = ''
+        })
+        writtenMessages.clear()
 
         // Validate all fields
         requiredFields.forEach((field) => {
@@ -336,6 +342,7 @@ const {
 
           if (messageElement) {
             messageElement.textContent = validation
+            writtenMessages.add(messageElement)
           }
         })
       }
@@ -343,10 +350,11 @@ const {
       const setFieldsetMessages = (fieldsets) => {
         fieldsets.forEach((fieldset) => {
           const validation = fieldset.dataset.validation || defaultMessages.fieldset
-          const messageElement = fieldset.querySelector('.message') as HTMLElement
+          const messageElement = fieldset.querySelector(':scope > small .message')
 
           if (messageElement) {
             messageElement.textContent = validation
+            writtenMessages.add(messageElement)
           }
         })
       }
@@ -368,6 +376,7 @@ const {
         validationMessages.forEach((message) => {
           message.textContent = ''
         })
+        writtenMessages.clear()
 
         // Remove summary
         if (errorNotification) {
