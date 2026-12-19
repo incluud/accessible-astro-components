@@ -104,8 +104,6 @@ The Accessible Astro ecosystem is a collection of projects that are designed to 
 - [Accessible Astro Docs](https://github.com/incluud/accessible-astro-docs): Comprehensive documentation for all Accessible Astro projects.
 - [Color Contrast Checker](https://github.com/incluud/color-contrast-checker): WCAG-compliant color contrast checker with design system token generation.
 
-Check out our [roadmap](https://github.com/orgs/incluud/projects/4) to see what's coming next!
-
 ## Contributing
 
 We welcome contributions to improve the documentation! You can help by:
