@@ -27,7 +27,17 @@ interface Props extends HTMLAttributes<'div'> {
   selected?: boolean
 }
 
-const { class: className, id, labelledby, selected = false, ...rest } = Astro.props
+const {
+  class: className,
+  id,
+  labelledby,
+  selected = false,
+  // The tabs pattern depends on these, so a consumer value is not rendered
+  role: _role,
+  'aria-labelledby': _ariaLabelledby,
+  'aria-hidden': _ariaHidden,
+  ...rest
+} = Astro.props
 ---
 
 <div

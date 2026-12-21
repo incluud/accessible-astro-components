@@ -52,6 +52,9 @@ const {
   value,
   checked = false,
   disabled = false,
+  // The switch pattern depends on these, so a consumer value is not rendered
+  type: _type,
+  role: _role,
   ...rest
 } = Astro.props
 

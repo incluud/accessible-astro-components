@@ -51,16 +51,19 @@ const {
   closeText = 'Close',
   headingSize = 'h6',
   showFooter = false,
+  'aria-labelledby': ariaLabelledby,
   ...rest
 } = Astro.props
 
 // Create unique ID for drawer title
 const titleId = `${triggerId}-title`
+// The title stays the accessible name; IDs passed with aria-labelledby are added after it
+const labelledBy = [titleId, ariaLabelledby].filter(Boolean).join(' ')
 ---
 
 <dialog
   class:list={['drawer', className]}
-  aria-labelledby={titleId}
+  aria-labelledby={labelledBy}
   data-trigger-id={triggerId}
   data-position={position}
   {...rest}

@@ -34,7 +34,7 @@ interface Props extends HTMLAttributes<'div'> {
    */
   maxToasts?: number
   /**
-   * Accessible label for the toast region
+   * Accessible label for the toast region. An `aria-label` is used when this is not set.
    * @default "Notifications"
    */
   ariaLabel?: string
@@ -61,12 +61,17 @@ const {
   position = 'bottom-right',
   duration = 5000,
   maxToasts = 5,
-  ariaLabel = 'Notifications',
+  ariaLabel,
   zIndex,
   portal = false,
   style,
+  // The toast region depends on the log role, so a consumer `role` is not rendered
+  role: _role,
+  'aria-label': ariaLabelAttribute,
   ...rest
 } = Astro.props
+
+const regionLabel = ariaLabel ?? ariaLabelAttribute ?? 'Notifications'
 
 const providerStyle = [zIndex !== undefined ? `--toast-z-index: ${zIndex}` : undefined, style]
   .filter(Boolean)
@@ -77,7 +82,7 @@ const providerStyle = [zIndex !== undefined ? `--toast-z-index: ${zIndex}` : und
   class:list={['toast-provider', className]}
   style={providerStyle || undefined}
   role="log"
-  aria-label={ariaLabel}
+  aria-label={regionLabel}
   data-toast-provider
   data-position={position}
   data-duration={duration}
