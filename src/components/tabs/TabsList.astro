@@ -14,7 +14,8 @@ interface Props extends HTMLAttributes<'div'> {
   class?: string
 }
 
-const { class: className, ...rest } = Astro.props
+// The tabs pattern depends on the tablist role, so a consumer `role` is not rendered
+const { class: className, role: _role, ...rest } = Astro.props
 ---
 
 <div class:list={['tabs-list', className]} role="tablist" {...rest}>
