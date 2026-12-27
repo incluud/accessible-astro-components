@@ -325,7 +325,14 @@ const titleId = `${triggerId}-title`
     transform: rotate(180deg);
   }
 
-  :global(body:has(dialog[open])) {
+  :global(body:has(dialog[open]:modal)) {
     overflow-y: clip;
+  }
+
+  /* Firefox misses a late `clip` on <body> until it re-reads the scrollbar styles, which this triggers */
+  @supports (-moz-appearance: none) {
+    :global(body:has(dialog[open]:modal)) {
+      scrollbar-width: none;
+    }
   }
 </style>
