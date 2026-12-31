@@ -77,8 +77,8 @@ const { class: className, id, controls, selected = false, ...rest } = Astro.prop
 
   @media (forced-colors: active) {
     :where(.tab[aria-selected='true']) {
-      text-decoration: underline 0.25em;
-      text-underline-offset: 0.25em;
+      border-block-start-width: 0.5rem;
+      padding-block-start: 1.125rem;
     }
   }
 
