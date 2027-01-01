@@ -149,4 +149,10 @@ const inputId = id || `switch-${name}`
         background-color 0.2s var(--animation-timing);
     }
   }
+
+  @media (forced-colors: active) {
+    :where(.switch-group input)::before {
+      background-color: CanvasText;
+    }
+  }
 </style>

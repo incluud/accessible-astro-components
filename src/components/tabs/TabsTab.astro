@@ -75,6 +75,13 @@ const { class: className, id, controls, selected = false, ...rest } = Astro.prop
     color: light-dark(hsl(0 0% 100%), hsl(215 25% 27%));
   }
 
+  @media (forced-colors: active) {
+    :where(.tab[aria-selected='true']) {
+      border-block-start-width: 0.5rem;
+      padding-block-start: 1.125rem;
+    }
+  }
+
   @media (min-width: 31.25rem) {
     :where(.tab) {
       border-block-end: 0;
