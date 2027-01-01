@@ -157,8 +157,28 @@ const titleId = `${triggerId}-title`
 
     document.addEventListener('keydown', (event) => trapFocus(event, drawer), { signal })
 
+    // a press that only starts or ends inside, like selecting text, also fires a click on the drawer itself
+    let pressedInside = false
+    const onPress = (event: Event) => {
+      pressedInside = event.target !== drawer
+    }
+    const onRelease = (event: Event) => {
+      pressedInside ||= event.target !== drawer
+    }
+    drawer.addEventListener('pointerdown', onPress, { signal, capture: true })
+    // Safari skips the pointerdown right after a drag and drop (webkit.org/b/202287)
+    drawer.addEventListener('mousedown', onPress, { signal, capture: true })
+    drawer.addEventListener('pointerup', onRelease, { signal, capture: true })
+
     // clicking the backdrop closes this drawer, clicks inside it do not
-    drawer.addEventListener('click', () => closeDrawer(drawer), { signal })
+    drawer.addEventListener(
+      'click',
+      (event) => {
+        // a script's click() has no press of its own, so it closes as before
+        if (!event.isTrusted || !pressedInside) closeDrawer(drawer)
+      },
+      { signal }
+    )
     drawerInner?.addEventListener('click', (event) => event.stopPropagation(), { signal })
 
     // covers every close path, including Escape and native dialog form submits
