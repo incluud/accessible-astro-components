@@ -27,7 +27,18 @@ interface Props extends HTMLAttributes<'button'> {
   selected?: boolean
 }
 
-const { class: className, id, controls, selected = false, ...rest } = Astro.props
+const {
+  class: className,
+  id,
+  controls,
+  selected = false,
+  // The tabs pattern and its roving tabindex depend on these, so a consumer value is not rendered
+  role: _role,
+  'aria-controls': _ariaControls,
+  'aria-selected': _ariaSelected,
+  tabindex: _tabindex,
+  ...rest
+} = Astro.props
 ---
 
 <button

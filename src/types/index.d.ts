@@ -518,6 +518,7 @@ export const DarkMode: DarkMode
  * @param _props.showFooter - Whether to render the footer area for extra buttons - default: false
  * @param _props.children - Any HTML elements. Parent element: `<div>`
  * @note Additional HTML attributes can be passed and will be spread to the root element
+ * @note A consumer `aria-labelledby` is added after the title ID, so the title stays part of the accessible name
  * @note Supports a named slot "footer" for footer content (requires showFooter)
  * @note Drawer title uses semantic h2 level with customizable visual appearance (headingSize)
  * @note Built on `<dialog>` with focus trapping, backdrop click and Escape to close
@@ -685,6 +686,7 @@ export const Media: Media
  * @param _props.headingSize - Visual size of the heading ('h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6') - default: 'h4'
  * @param _props.children - Any HTML elements. Parent element: `<div>`
  * @note Additional HTML attributes can be passed and will be spread to the root element
+ * @note A consumer `aria-labelledby` is added after the title ID, so the title stays part of the accessible name
  * @note Modal title uses semantic h3 level with customizable visual appearance (headingSize)
  * @note Features full accessibility with focus management and keyboard interactions
  */
@@ -793,6 +795,7 @@ export const SkipLink: SkipLink
  * @param _props.disabled - Whether the field is disabled - default: false
  * @param _props.children - Not applicable for switch components
  * @note Additional HTML attributes can be passed and will be spread to the root element
+ * @note `type` and `role` are managed by the component; consumer values are not rendered
  * @note Built on a native checkbox with role="switch" - form-submittable and keyboard-operable without JS
  * @note Screen readers announce the on/off state; thumb position (not just color) conveys state
  */
@@ -821,6 +824,7 @@ export const Tabs: Tabs
  *  - Expects TabsTab components. Parent element: `<div role="tablist">`
  *  - WARNING: Astro cannot currently enforce the type of children in a `<slot>`
  * @note Additional HTML attributes can be passed and will be spread to the root element
+ * @note `role` is managed by the component; a consumer value is not rendered
  */
 type TabsList = typeof import('../../index.js').TabsList
 export const TabsList: TabsList
@@ -835,6 +839,7 @@ export const TabsList: TabsList
  * @param _props.class - Optional CSS class names
  * @param _props.children - Panel content
  * @note Additional HTML attributes can be passed and will be spread to the root element
+ * @note `role`, `aria-labelledby` and `aria-hidden` are managed by the component; consumer values are not rendered
  */
 type TabsPanel = typeof import('../../index.js').TabsPanel
 export const TabsPanel: TabsPanel
@@ -849,6 +854,7 @@ export const TabsPanel: TabsPanel
  * @param _props.class - Optional CSS class names
  * @param _props.children - Tab label content
  * @note Additional HTML attributes can be passed and will be spread to the root element
+ * @note `role`, `aria-controls`, `aria-selected` and `tabindex` are managed by the component; consumer values are not rendered
  */
 type TabsTab = typeof import('../../index.js').TabsTab
 export const TabsTab: TabsTab
@@ -910,6 +916,7 @@ export const Toast: Toast
  * @param _props.portal - Move the provider to document.body on initialization to escape ancestor stacking contexts - default: false
  * @param _props.style - Inline styles appended after the computed `zIndex` style. Avoid declaring `--toast-z-index` here unless intentionally overriding `zIndex`
  * @note Additional HTML attributes can be passed and will be spread to the root element
+ * @note `role` is managed by the component; an `aria-label` is used as the region label when `ariaLabel` is not set
  * @note Exposes `window.toast` API with `show`, typed shortcut helpers, `dismiss`, and `dismissAll`
  * @note Dispatches `toast:show` and `toast:dismiss` CustomEvents on `document`
  */

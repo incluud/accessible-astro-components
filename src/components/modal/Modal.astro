@@ -45,16 +45,19 @@ const {
   closeText = 'Close',
   closeIcon = true,
   headingSize = 'h2',
+  'aria-labelledby': ariaLabelledby,
   ...rest
 } = Astro.props
 
 // Create unique ID for modal title
 const titleId = `${triggerId}-title`
+// The title stays the accessible name; IDs passed with aria-labelledby are added after it
+const labelledBy = [titleId, ariaLabelledby].filter(Boolean).join(' ')
 ---
 
 <dialog
   class:list={['modal', className]}
-  aria-labelledby={titleId}
+  aria-labelledby={labelledBy}
   data-trigger-id={triggerId}
   {...rest}
 >
